@@ -1,17 +1,16 @@
 # 🚦 Real-Time Traffic Management System
 
-A real-time traffic and railway level-crossing management project developed as part of the **3GE2 (3AGE2)** engineering course at the **École Nationale d'Ingénieurs de Tunis (ENIT)** — Université de Tunis El Manar.
+A real-time traffic and railway level-crossing management project developed as part of the engineering course at the **École Nationale d'Ingénieurs de Tunis (ENIT)** — Université de Tunis El Manar.
 
 > **Authors:** Nerimen SAHLI & Nour KHEMIRI  
 > **Academic Year:** 2026–2027  
-> **Course:** 3GE2 — Real-Time Systems (ENIT)
+> **Course:** Real-Time Systems (ENIT)
 
 ---
 
 ## 📸 Preview
 
-> *Drag and drop your main project photo (showing the physical prototype alongside the Python GUI) here:*
-> `<!-- DRAG AND DROP: Full Prototype & Supervision Setup -->`
+<img width="1512" height="834" alt="overview" src="https://github.com/user-attachments/assets/152dc749-04c7-42b1-b3a2-9f00ddfacdbd" />
 
 ---
 
@@ -21,7 +20,7 @@ The system combines an **STM32F411-based traffic controller** running **FreeRTOS
 
 It manages:
 - **Vehicle and pedestrian traffic lights** with two operating modes (**Day** and **Night**).
-- **Pedestrian crossing requests** via push buttons.
+- **Pedestrian crossing requests** via push buttons in night mode.
 - **Railway level-crossing priority**, triggered by two **KY-032 infrared (IR) sensors** that detect an approaching and departing train.
 - **Automated crossing barriers**, driven by two **SG90 servo motors**.
 - **Real-time PC supervision**, displaying live system state, countdown timers, sensor status, an event log, buzzer alerts, and remote Day/Night mode switching.
@@ -34,9 +33,6 @@ It manages:
 - `requirements.txt` — Python package requirements.
 - `Real-Time Traffic Management System Demo.mp4` — project demonstration video.
 - `STM32/` — embedded firmware project developed in C with **STM32CubeIDE** and **FreeRTOS**. This folder will be added by the project collaborator.
-
-*Note: The STM32 firmware folder and any additional setup instructions may be added or updated by the collaborator.*
-
 ---
 
 ## Hardware Architecture
@@ -83,10 +79,6 @@ flowchart LR
     FSM --> SERVO
     MCU <-->|"UART (USART1)\n115200 baud, 8N1"| GUI
 ```
-
-> *Drag and drop a close-up photo of your physical hardware prototype here:*
-> `<!-- DRAG AND DROP: Hardware Prototype Close-Up -->`
-
 ---
 
 ## Functional Logic: Finite State Machine (FSM)
@@ -204,9 +196,12 @@ Built with **Tkinter** and **pyserial**, the PC interface receives UART status l
 - **Status Readouts & Buzzer:** Text indicators for cars, pedestrians, barriers, buzzer alert (with PC audio alert), `IR 1`, and `IR 2`.
 - **Timestamped Event Log:** Live log of system transitions, sensor triggers, and mode commands.
 
-> *Drag and drop screenshots of your GUI in Day/Green mode and Train Passing mode here:*
-> `<!-- DRAG AND DROP: GUI Green Phase Screenshot -->`
-> `<!-- DRAG AND DROP: GUI Train Passing Screenshot -->`
+<img width="790" height="508" alt="day_mode" src="https://github.com/user-attachments/assets/db89800f-8661-4834-afe7-8ec39bb18fd3" />
+
+
+<img width="790" height="508" alt="night_mode" src="https://github.com/user-attachments/assets/39372cce-b306-49fb-aac3-0b3f65ea4cff" />
+
+<img width="804" height="597" alt="train_passing" src="https://github.com/user-attachments/assets/a5fdbc62-4bbb-44f3-a319-893300e0b633" />
 
 ---
 
@@ -240,4 +235,3 @@ Built with **Tkinter** and **pyserial**, the PC interface receives UART status l
 
 - The serial connection must use the baud rate configured in the firmware and the Python interface (**115200 baud**).
 - On some systems, you may need to install a USB-to-serial driver for your STM32 board.
-- The firmware setup and build instructions will be completed when the STM32CubeIDE project is added.
